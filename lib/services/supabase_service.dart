@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -18,7 +19,7 @@ String errorText(Object e) {
   if (e is StorageException) {
     return e.message;
   }
-  if (e is SocketException) {
+  if (e is SocketException || e is TimeoutException) {
     return 'No internet connection. Please check your network and try again.';
   }
   final text = e.toString();
