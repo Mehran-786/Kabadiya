@@ -55,9 +55,10 @@ class AuthService {
   }
 
   // The profile row of the logged-in user.
+  // Without internet the request could wait for minutes, so it stops after 10 seconds.
   static Future<AppUser?> currentProfile() async {
     if (myId.isEmpty) return null;
-    final row = await db.from('profiles').select().eq('id', myId).maybeSingle();
+    final row = await db.from('profiles').select().eq('id', myId).maybeSingle().timeout(const Duration(seconds: 10));
     return row == null ? null : AppUser.fromMap(row);
   }
 

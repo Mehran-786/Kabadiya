@@ -25,11 +25,10 @@ Future<void> main() async {
   final saved = await PrefsService.darkMode();
   AppColors.dark = saved ?? true; // dark mode is the default
   ThemeController.isDark.value = AppColors.dark;
-  // Materials list (new ones added by the admin). The built-in list is used if this fails.
-  try {
-    await MaterialService.load();
-  } catch (_) {}
   runApp(const KabadiyaApp());
+  // Materials list (new ones added by the admin), loaded after the app is on screen so it
+  // never waits for the internet. The built-in list is used if this fails or takes too long.
+  MaterialService.load().timeout(const Duration(seconds: 10)).catchError((_) {});
 }
 
 class KabadiyaApp extends StatelessWidget {
